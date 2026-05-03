@@ -1,0 +1,29 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: study-helper-backend
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:study_helper}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=${DB_USE_SSL:false}&allowPublicKeyRetrieval=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:123456}
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      id-type: auto
+
+jwt:
+  secret: ${JWT_SECRET:study-helper-demo-secret-key-2026-study-helper}
+  expire-hours: ${JWT_EXPIRE_HOURS:24}
+
+app:
+  cors-allowed-origin: ${CORS_ORIGIN:http://localhost:5173}
+  ai:
+    allowed-hosts: ${AI_ALLOWED_HOSTS:api.openai.com,api.deepseek.com,api.moonshot.cn,api.siliconflow.cn,dashscope.aliyuncs.com}
